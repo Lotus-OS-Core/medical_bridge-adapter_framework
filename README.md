@@ -80,7 +80,7 @@ make -j$(nproc)
 ## License
 
 Blue Lotus trademark license, **white label only**, is available for companies.\
-Read our copyright license -> [Copyright](./LICENSE)
+Read our copyright license -> [proprietary license](./LICENSE)
 
 ## BLUE LOTUS HEALTH SOLUTION
 [Call to action](https://lotuschain.org)
