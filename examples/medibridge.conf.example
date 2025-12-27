@@ -1,0 +1,68 @@
+# MediBridge++ Configuration File
+# Copy to medibridge.conf and modify as needed
+
+# =====================
+# DICOM Configuration
+# =====================
+[dicom]
+dicom.ae_title=MEDIBRIDGE
+dicom.port=11112
+dicom.storage=./storage
+
+# Accepted transfer syntaxes (comma-separated UIDs)
+# Default: Implicit VR LE, Explicit VR LE
+dicom.transfer_syntaxes=1.2.840.10008.1.2,1.2.840.10008.1.2.1
+
+# =====================
+# HL7 v2 Configuration
+# =====================
+[hl7]
+hl7.port=2575
+hl7.app=MEDIBRIDGE
+hl7.facility=HOSPITAL
+
+# =====================
+# FHIR Configuration
+# =====================
+[fhir]
+fhir.url=http://localhost:8080/fhir
+fhir.token=
+fhir.oauth2=false
+fhir.client_id=
+fhir.client_secret=
+
+# =====================
+# Routing Rules
+# =====================
+# Format: route.<modality>=<ae_title>,<host>,<port>
+[routing]
+route.CT=PACS_CT,192.168.1.100,104
+route.MR=PACS_MR,192.168.1.101,104
+route.US=PACS_US,192.168.1.102,104
+route.XA=PACS_CATH,192.168.1.103,104
+route.DEFAULT=PACS_MAIN,192.168.1.50,104
+
+# =====================
+# Features
+# =====================
+[features]
+enable_worklist=true
+enable_storage=true
+enable_forwarding=true
+enable_fhir_sync=false
+
+# =====================
+# Security
+# =====================
+[security]
+tls_enabled=false
+tls_cert=/etc/medibridge/cert.pem
+tls_key=/etc/medibridge/key.pem
+
+# =====================
+# Logging
+# =====================
+[logging]
+log_level=info
+log_file=/var/log/medibridge/medibridge.log
+log_anonymize=true
